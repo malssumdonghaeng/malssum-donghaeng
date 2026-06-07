@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘의 말씀</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="hero-text">
+        <p class="date" id="todayDate"></p>
+        <h1 id="appTitle">오늘의 말씀</h1>
+        <p class="intro" id="appIntro">말씀, 묵상, 기도와 찬송을 한 화면에서 나눕니다.</p>
+      </div>
+
+      <div class="language-switch" id="languageSwitch" aria-label="언어 선택"></div>
+    </header>
+
+    <nav class="app-menu" aria-label="화면 선택">
+      <button class="menu-button active" id="todayMenuButton" type="button">오늘의 말씀</button>
+      <button class="menu-button" id="readerMenuButton" type="button">성경 읽기</button>
+    </nav>
+
+    <section class="font-size-control" aria-label="글자 크기 조절">
+      <button class="font-button" id="fontSmallButton" type="button">A-</button>
+      <button class="font-button active" id="fontNormalButton" type="button">A</button>
+      <button class="font-button" id="fontLargeButton" type="button">A+</button>
+    </section>
+
+    <section class="screen active" id="todayScreen">
+      <section class="verse-card">
+        <p class="label" id="todayVerseLabel">성경 말씀</p>
+        <h2 id="todayVerseTitle"></h2>
+        <p class="verse" id="todayVerseText"></p>
+
+        <div class="button-grid">
+          <button id="todayCopyButton" type="button">말씀 복사</button>
+          <button id="todayShareButton" type="button">말씀 공유</button>
+          <button id="todayChannelButton" type="button">카카오톡 공유</button>
+          <button class="change-button" id="changeButton" type="button">🎲 다른 말씀 보기</button>
+        </div>
+
+      </section>
+
+      <section class="content-grid" id="todayDetailGrid"></section>
+
+      <section class="note-card">
+        <div>
+          <p class="label" id="todayNoteLabel">묵상노트</p>
+          <h3 id="todayNoteTitle">오늘 마음에 남은 말씀을 적어보세요</h3>
+        </div>
+        <textarea id="todayNoteInput" rows="6"></textarea>
+        <p class="save-status" id="todaySaveStatus">자동 저장됩니다.</p>
+      </section>
+
+    </section>
+
+    <section class="screen" id="readerScreen">
+      <section class="reader-card">
+        <div class="reader-head">
+          <p class="label" id="readerLabel">말씀 찾기</p>
+          <h3 id="readerTitle">마음에 닿는 말씀을 찾아보세요</h3>
+        </div>
+
+        <div class="selected-summary" id="readerSelectedSummary">
+          <p class="label" id="readerSummaryLabel">말씀 찾기</p>
+          <h3 id="readerSummaryTitle"></h3>
+          <button class="change-selection-button" id="changeSelectionButton" type="button">선택 변경하기</button>
+        </div>
+
+        <div id="readerPickerPanel">
+          <div class="search-row">
+            <input id="readerSearchInput" type="search" />
+            <button id="readerSearchButton" type="button">검색</button>
+          </div>
+          <div class="search-results" id="readerSearchResults"></div>
+
+          <div class="picker-section">
+            <div class="picker-heading">
+              <p class="label" id="bookLabel">성경 권</p>
+            </div>
+            <div class="testament-tabs" id="testamentTabs"></div>
+            <div class="cube-grid book-grid" id="bookGrid"></div>
+          </div>
+
+          <div class="picker-section">
+            <p class="label" id="chapterLabel">장</p>
+            <div class="cube-grid number-grid" id="chapterGrid"></div>
+          </div>
+
+          <div class="picker-section">
+            <p class="label" id="verseSelectLabel">절</p>
+            <div class="cube-grid number-grid" id="verseGrid"></div>
+          </div>
+
+          <div class="chapter-panel">
+            <p class="label" id="chapterListLabel">절 목록</p>
+            <h2 id="chapterTitle"></h2>
+            <p class="empty-result" id="sampleNotice"></p>
+            <div class="verse-list bible-reader-content" id="verseList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="verse-card">
+        <p class="label" id="readerVerseLabel">선택한 구절</p>
+        <h2 id="readerVerseTitle"></h2>
+        <p class="verse" id="readerVerseText"></p>
+        <p class="api-source-note" id="readerApiNotice"></p>
+
+        <div class="button-grid">
+          <button id="readerCopyButton" type="button">말씀 복사</button>
+          <button id="readerShareButton" type="button">말씀 공유</button>
+          <button id="readerChannelButton" type="button">카카오톡 공유</button>
+        </div>
+
+      </section>
+
+      <section class="content-grid" id="readerDetailGrid"></section>
+
+      <section class="note-card">
+        <div>
+          <p class="label" id="readerNoteLabel">묵상노트</p>
+          <h3 id="readerNoteTitle">선택한 구절로 묵상해 보세요</h3>
+        </div>
+        <textarea id="readerNoteInput" rows="6"></textarea>
+        <p class="save-status" id="readerSaveStatus">자동 저장됩니다.</p>
+      </section>
+    </section>
+  </main>
+
+  <!-- Kakao JavaScript SDK placeholder:
+       나중에 카카오 개발자 JavaScript 키를 발급받으면 SDK script와 Kakao.init("APP_KEY")를 이 위치에 연결하면 됩니다. -->
+  <script src="script.js"></script>
+</body>
+</html>
